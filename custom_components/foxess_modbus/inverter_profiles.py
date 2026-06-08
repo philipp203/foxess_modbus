@@ -53,7 +53,7 @@ KH_REGISTERS = SpecialRegisterConfig(
 )
 # See https://github.com/nathanmarlor/foxess_modbus/discussions/553
 H1_G2_REGISTERS = SpecialRegisterConfig(
-    individual_read_register_ranges=[(41000, 41999)],
+    individual_read_register_ranges=[(41000, 41999),(49007, 49007), (49077, 49078)],
 )
 
 

@@ -2127,6 +2127,57 @@ def _configuration_entities() -> Iterable[EntityFactory]:
         validate=[Range(0, 100)],
     )
 
+    yield ModbusNumberDescription(
+        key="derating",
+        address=[
+            ModbusAddressSpec(input=49007, models=Inv.H1_G1 | Inv.KH_PRE119),
+            ModbusAddressSpec(holding=49007, models=Inv.H1_G1 | Inv.H1_G2 | Inv.KH_119 | Inv.H3_SET),
+        ],
+        name="Derating",
+        mode=NumberMode.BOX,
+        native_min_value=0,
+        native_max_value=1000,
+        native_step=1,
+        native_unit_of_measurement="%",
+        device_class=NumberDeviceClass.BATTERY,
+        icon="mdi:battery-arrow-down",
+        validate=[Range(0, 1000)],
+    )
+    
+    yield ModbusNumberDescription(
+        key="sys_on",
+        address=[
+            ModbusAddressSpec(input=49077, models=Inv.H1_G1 | Inv.KH_PRE119),
+            ModbusAddressSpec(holding=49077, models=Inv.H1_G1 | Inv.H1_G2 | Inv.KH_119 | Inv.H3_SET),
+        ],
+        name="System On",
+        mode=NumberMode.BOX,
+        native_min_value=0,
+        native_max_value=1,
+        native_step=1,
+        native_unit_of_measurement="",
+        device_class=NumberDeviceClass.BATTERY,
+        icon="mdi:battery-arrow-down",
+        validate=[Range(0, 1)],
+    )
+    
+    yield ModbusNumberDescription(
+        key="sys_off",
+        address=[
+            ModbusAddressSpec(input=49078, models=Inv.H1_G1 | Inv.KH_PRE119),
+            ModbusAddressSpec(holding=49078, models=Inv.H1_G1 | Inv.H1_G2 | Inv.KH_119 | Inv.H3_SET),
+        ],
+        name="System Off",
+        mode=NumberMode.BOX,
+        native_min_value=0,
+        native_max_value=1,
+        native_step=1,
+        native_unit_of_measurement="",
+        device_class=NumberDeviceClass.BATTERY,
+        icon="mdi:battery-arrow-down",
+        validate=[Range(0, 1)],
+    )
+    
     # Sensor kept for back compat
     yield ModbusSensorDescription(
         key="max_soc",
